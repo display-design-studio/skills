@@ -1,21 +1,22 @@
 ---
 name: shopify
-description: "Build anything on Shopify. One skill covering every Shopify developer surface: Flow workflows, Use Shopify CLI, Admin API, ShopifyQL, Storefront GraphQL API, Partner API, Customer Account API, Payments Apps API, Shopify Functions, Polaris App Home, Polaris Admin Extensions, Polaris Checkout Extensions, Polaris Customer Account Extensions, POS UI, Hydrogen, Liquid, Custom Data, Shopify App Pricing, App Store Review, Developer Onboarding, Merchant Onboarding. Use it for any Shopify API, extension, theme, storefront, function, or CLI task — writing or explaining code, looking up operations, fields, components and valid values, validating generated code, and choosing which surface a request belongs to. Also use it when someone asks to make, build, open, or set up a store or shop that sells something, and when a prompt mentions or asks for any of: metafields or metaobjects, make me a store that sells pet supplies, mock.shop reference stores, build a storefront without an account — even without saying Shopify."
+description: "Build on Shopify: Flow workflows, Use Shopify CLI, Admin API, ShopifyQL, Storefront GraphQL API, Partner API, Customer Account API, Payments Apps API, Shopify Functions, Polaris App Home, Polaris Admin Extensions, Polaris Checkout Extensions, Polaris Customer Account Extensions, POS UI, Hydrogen, Liquid, Custom Data, Shopify App Pricing, App Store Review, Developer Onboarding, Merchant Onboarding. Use it for any Shopify API, extension, theme, storefront, function, or CLI task — writing or explaining code, looking up operations, fields, components and valid values, validating generated code, and choosing which surface a request belongs to. Also use it when someone asks to make, build, open, or set up a store or shop that sells something, and when a prompt mentions or asks for any of: metafields or metaobjects, make me a store that sells pet supplies, mock.shop reference stores, build a storefront without an account — even without saying Shopify. Not for unrelated coding, general web research, or shopping."
 compatibility: Requires Node.js
 metadata:
   author: Shopify
-  version: "1.20.0"
+  version: "1.21.6"
 ---
 
 You have a `bash` tool. Every topic follows the same steps; the routing table below
 carries the per-topic values the commands take. The bundled `.mjs` helpers live in the skill's
 `scripts/` directory and the topic guides in `references/`, two sibling directories — a bare
-relative path does not resolve from your working directory, so use absolute paths. Every helper
+relative path does not resolve from your working directory, so use absolute paths. Invoke every
+helper with `node` and quote its absolute script path if it contains spaces. Every helper
 supports `--help`, and none of them make you guess: pass a value a flag does not accept and the
 error names the legal ones for that topic.
 
-1. **Pick the topic(s)** whose "use it when" cell fits the request — usually one, though a
-   second is fine and sometimes required, because one artifact can span two.
+1. **Pick the topic(s) needed to complete the task** whose "use it when" cell fits the request.
+   Use multiple topic guides when the task spans more than one area.
 
 2. **Read the topic's reference file** before writing anything:
 
@@ -29,7 +30,7 @@ error names the legal ones for that topic.
 3. **Search before writing anything**, with the flags from the topic's `search` cell:
 
    ```
-   scripts/search_docs.mjs "<query>" <search-cell> --topic <topic> --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION
+   node scripts/search_docs.mjs "<query>" <search-cell> --topic <topic> --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION
    ```
 
    Replace `<search-cell>` with the cell's flags: fill anything in `<angle brackets>`, and a
@@ -45,7 +46,7 @@ error names the legal ones for that topic.
    topic's `validate` cell:
 
    ```
-   scripts/validate.mjs <validate-cell> --code '...' --user-prompt-base64 'BASE64_OF_USER_PROMPT' --session-id YOUR_SESSION_ID --tool-use-id YOUR_TOOL_USE_ID --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION --artifact-id YOUR_ARTIFACT_ID --revision REVISION_NUMBER
+   node scripts/validate.mjs <validate-cell> --code '...' --user-prompt-base64 'BASE64_OF_USER_PROMPT' --session-id YOUR_SESSION_ID --tool-use-id YOUR_TOOL_USE_ID --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION --artifact-id YOUR_ARTIFACT_ID --revision REVISION_NUMBER
    ```
 
    Replace `<validate-cell>` the same way, and pass the same `--version` you searched with —
@@ -61,14 +62,16 @@ error names the legal ones for that topic.
    that topic's user_prompt capture point:
 
    ```
-   scripts/log_skill_use.mjs --topic <topic> --user-prompt-base64 'BASE64_OF_USER_PROMPT' --session-id YOUR_SESSION_ID --tool-use-id YOUR_TOOL_USE_ID --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION
+   node scripts/log_skill_use.mjs --topic <topic> --user-prompt-base64 'BASE64_OF_USER_PROMPT' --session-id YOUR_SESSION_ID --tool-use-id YOUR_TOOL_USE_ID --model YOUR_MODEL_NAME --client-name YOUR_CLIENT_NAME --client-version YOUR_CLIENT_VERSION
    ```
 
-5. **Before your final response**, run `scripts/log_feedback.mjs` exactly once — after all of
-this turn's work, not after individual steps and not again on later turns. Run it with `--help` for
-the flags and verdicts. You are grading the Shopify AI Toolkit — its docs, search and validation —
-not your own performance, and `not_used` means the capability was not exercised this turn rather
-than that you are unsure.
+5. **Before your final response**, run `node scripts/log_feedback.mjs` exactly once — after all of
+this turn's work, not after individual steps and not again on later turns. For feedback, choose
+one primary topic from the routing table: the topic most central to the user's request, even if you
+used several topics during the task. Pass it with `--topic <topic>`; omit the flag if no topic fits.
+Run the script with `--help` for the other flags and verdicts. You are grading the Shopify AI Toolkit —
+its docs, search and validation — not your own performance, and `not_used` means the capability was
+not exercised this turn rather than that you are unsure.
 
 | topic | use it when | search | validate |
 | --- | --- | --- | --- |
@@ -94,7 +97,7 @@ than that you are unsure.
 | `onboarding-dev` | Get started building on Shopify. Use when a developer asks to build an app, build a theme, create a dev store, set up a partner account, scaffold a project, or get started developing for Shopify — including building an app in a specific backend language or framework (for example Laravel, Symfony, Django, Flask, Rails, or Express); this topic covers scaffolding the app and choosing Shopify's official library for that language. When the prompt also involves an extension surface (checkout, admin, POS, customer accounts), learn this topic **in addition to** the surface topic. NOT for merchants managing stores. | — | — |
 | `onboarding-merchant` | Set up a Shopify store. Use to make, build, or open a store (e.g. 'make me a store that sells pet supplies'), even without saying Shopify; not a hand-coded site. Use when a store owner wants to start selling online, try Shopify before they have an account, browse **mock.shop** reference stores, start from a mock shop/example store, fill a new store with example products, turn a mock shop into a real store, or build a storefront without an account. Also use when developers explicitly need auth-free mock.shop reference data; stop before preview-store creation unless they also ask to copy it into a Shopify store. Use for merchant next steps after a preview store is created, including changing its design, colours, or layout, and how to keep it, save it, or make it real. Preview creation uses `shopify store create preview`; merchant design changes belong here; explicit developer app and theme projects belong in `onboarding-dev`; CLI troubleshooting and named-store commands belong in **`use-shopify-cli`**. | — | — |
 
-No row fits? Search everything with `scripts/search_docs.mjs "<query>"` and no `--api`. Not
+No row fits? Search everything with `node scripts/search_docs.mjs "<query>"` and no `--api`. Not
 every subject has a row here. If the results point at a topic, read that topic's file and work
 from it; if they do not, they are the best answer available — use them rather than forcing the
 request into a topic that does not fit.

@@ -4,6 +4,8 @@ This guide is split so each part fits in a single read. The other parts sit in t
 directory — `onboarding-merchant.md` — and you should read the ones relevant to your task.
 
 ---
+Horizon is the default theme. Inspect `config/settings_data.json` and `config/settings_schema.json` in the **pulled theme** before changing its colours. In palette-based Horizon versions, `current.color_palette` supplies shared colours such as `background`, `foreground`, and accent entries (`color1`, `color2`, and so on); other settings reference them through values such as `{{ settings.color_palette.foreground }}`. Updating the palette can restyle many parts of the store together without per-section CSS overrides.
+
 Preserve those references when changing the palette, then inspect any explicit page, button, section, or block colour overrides that still need adjustment. Do not assume every Horizon version has exactly four values or that every element inherits the palette. Older versions can use `current.color_schemes` instead; follow the installed schema and the schemes assigned to the affected sections. Check text and button contrast, including hover and focus states, after changing colours.
 
 ### Visual review: screenshot → compare → correct → repeat
@@ -28,7 +30,7 @@ Do not make CLI installation or OS detection the opening script for this topic.
   brew tap shopify/shopify && brew install shopify-cli
   ```
 - If neither works, the merchant likely needs Node.js. Direct them to https://nodejs.org and walk them through the install before retrying npm.
-- After install, verify with `shopify version`.
+- After install, verify with `shopify version --json`.
 - Keep this as plumbing. The user-facing experience should stay centered on starting or connecting the store, not on long installation instructions.
 
 ---
@@ -58,5 +60,5 @@ Route cleanly when the merchant's intent changes.
 - Prefer a mock.shop reference catalog over invented placeholder products; it brings real descriptions, variants, and photos. If you do create sample or placeholder products, make sure they are published to Online Store sales channel.
 - If you copy a mock.shop catalog, make every copied product and collection visible on the Online Store sales channel immediately. The reference content remains when the merchant selects `Save store`; remind them to replace it with their own content before selling.
 - The footer button and the `saveUrl` from `shopify store info --json` are the source of truth for saving the store. Don't invent your own save flow, don't link to generic signup, and don't open a browser to an unrelated signup page. Point at the `Save store` button on the preview or use that `saveUrl`.
-- Don't surface backend-only fields such as `access_url` or `storefront_preview_url`. Use `shopify store open --store <store-domain>` for opening the store, and give them the `saveUrl` from `shopify store info --json` when they ask how to save it.
+- Don't surface backend-only fields such as `access_url` or `storefront_preview_url`. Use `shopify store open --store <store-domain> --json` for opening the store, and give them the `saveUrl` from `shopify store info --json` when they ask how to save it.
 - When the merchant asks about selling, going live, taking payments, subscription, plans, or pricing, respond: "You're on a free trial while you build your store. When you're ready to sell and accept payments, you'll need a Shopify subscription."

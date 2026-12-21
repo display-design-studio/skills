@@ -30,7 +30,7 @@ Polaris web components load from the Shopify CDN with a script tag in the app's 
 
 - `polaris-2.js` is the stable channel and the production recommendation. It always serves the newest stable Polaris 2 release, and `polaris-2.0.js` pins an app to exactly 2.0. Polaris 2 matches the updated Shopify admin (Admin Next) and follows whichever admin theme the merchant uses.
 - `polaris-1.js` always serves the newest stable Polaris 1 release. The legacy unversioned `polaris.js` tracks the same 1.x line and never serves 2.x. Apps on either never move to 2.x on their own, so moving an existing app is the developer's decision: keep the release an app already loads unless the developer asks to move it. Guide: https://shopify.dev/docs/apps/build/app-home/polaris2
-- Apps scaffolded with Shopify CLI have no script tag to edit: `AppProvider` from `@shopify/shopify-app-react-router` renders it. To change versions, set the same `polarisUrl` on `AppProvider` and in `shopifyApp()` in `app/shopify.server.ts`; both need `@shopify/shopify-app-react-router` 2.1.0 or later. Never add a second Polaris script tag: two Polaris bundles on one page make the app throw.
+- Apps scaffolded with Shopify CLI have no script tag to edit: `AppProvider` from `@shopify/shopify-app-react-router` renders it. To change versions, set the same `polarisUrl` on `AppProvider` and in `shopifyApp()` in `app/shopify.server.ts`; both need `@shopify/shopify-app-react-router` 2.1.0 or later. Never add a second Polaris script tag. A second bundle doesn't throw an error: each component keeps the definition from the bundle that registers it first, so the app can render a version the developer didn't intend. If either bundle is Polaris 1.x, the components can also miss the admin's locale and currency settings.
 - Match `@shopify/polaris-types` to the script: `^1.1.0` for `polaris-1.js`, `^2.0.0` for `polaris-2.js`, and `~2.0.0` for `polaris-2.0.js`.
 
 Versions and channels: https://shopify.dev/docs/api/app-home/latest/web-components/versioning
@@ -39,6 +39,8 @@ Versions and channels: https://shopify.dev/docs/api/app-home/latest/web-componen
 
 **Available APIs:** App, Config, Environment, Resource Fetching, ID Token, Intents, Loading, Modal API, Navigation, Picker, POS, Print, Resource Picker, Reviews, Save Bar, Scanner, Scopes, Share, Support, Toast, User, Web Vitals
 **React Hooks:** useAppBridge
+
+App Bridge APIs are on the global `shopify` object (`window.shopify`), for example `shopify.toast.show(message)` or `shopify.saveBar.show(id)`. In React, `useAppBridge()` returns the same object. When you explain how to use an App Bridge feature, name the `shopify` object, also in an answer without code. Don't refer only to "App Bridge" or "the global".
 
 ## Patterns
 
@@ -50,7 +52,7 @@ Versions and channels: https://shopify.dev/docs/api/app-home/latest/web-componen
 **Available guides:** Using Polaris web components
 
 Components available for Polaris App Home.
-These examples have all the props available for the component. Some example values for these props are provided.
+These examples show common props for each component, with example values. They do not list every prop: a prop missing from an example can still exist on the component.
 Refer to the developer documentation to find all valid values for a prop. Ensure the component is available for the target you are using.
 
 ```tsx
@@ -71,8 +73,8 @@ Refer to the developer documentation to find all valid values for a prop. Ensure
   >Save</s-button
 >
 <s-button-group gap="base"
-  ><s-button variant="primary">Save</s-button
-  ><s-button variant="secondary">Cancel</s-button></s-button-group
+  ><s-button slot="primary-action" variant="primary">Save</s-button
+  ><s-button slot="secondary-actions" variant="secondary">Cancel</s-button></s-button-group
 >
 <s-checkbox label="Accept terms" name="terms" value="accepted"></s-checkbox>
 <s-chip color="base" accessibilityLabel="Tag">Category</s-chip>
@@ -223,7 +225,11 @@ Refer to the developer documentation to find all valid values for a prop. Ensure
   alt="Product"
   size="small"
 ></s-thumbnail>
-<s-icon type="info" interestFor="my-tip"></s-icon
+<s-clickable
+  accessibilityLabel="More information"
+  interestFor="my-tip"
+  inlineSize="20px"
+  ><s-icon type="info"></s-icon></s-clickable
 ><s-tooltip id="my-tip">Hover for info</s-tooltip>
 <s-unordered-list
   ><s-list-item>Item A</s-list-item
@@ -236,6 +242,8 @@ Refer to the developer documentation to find all valid values for a prop. Ensure
   placeholder="https://..."
 ></s-url-field>
 ```
+
+To give an icon a tooltip, put the `s-icon` in an `s-clickable` with an `accessibilityLabel` and the `interestFor`, as the example above does. Do not put `interestFor` on the `s-icon` itself: keyboard and screen reader users cannot reach that tooltip. An `s-clickable` fills the width of its container by default, so give it the icon's size as its `inlineSize` every time: `20px` for a base icon, `16px` for a small one.
 
 ## `s-grid` vs. inline `s-stack`
 
@@ -264,7 +272,7 @@ Polaris web components are custom HTML elements with an `s-` prefix. These are g
 
 ```tsx
 // No import needed — s-page, s-badge, s-button, s-box, etc. are globally available
-<s-page title="Dashboard">
+<s-page heading="Dashboard">
   <s-badge tone="success">Active</s-badge>
 </s-page>
 ```
