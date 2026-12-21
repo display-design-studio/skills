@@ -31,12 +31,18 @@ access.admin = "merchant_read_write"
 [metaobjects.app.author]
 name = "Author"
 display_name_field = "name"
+display_thumbnail_field = "photo" # color, or file_reference limited to Image/Video
 access.storefront = "public_read"
 
 [metaobjects.app.author.fields.name]
 name = "Author Name"
 type = "single_line_text_field"
 required = true
+
+[metaobjects.app.author.fields.photo]
+name = "Photo"
+type = "file_reference"
+validations.file_type_options = ["Image"]
 
 # Link metaobject to product
 [product.metafields.app.author]
@@ -190,6 +196,6 @@ Docs: [Metafields & Metaobjects](https://shopify.dev/docs/apps/build/custom-data
 
 ### Always use Shopify CLI
 
-- **CLI:** ALWAYS use Shopify CLI to scaffold apps and extensions. Never hand-roll files: `shopify app init`, `shopify app generate extension`, `shopify app dev`, `shopify app deploy`.
-- After creating an app or adding or changing an app extension in a local project, run `shopify app dev` to test the changes in a development store. Follow the command output to continue.
+- **CLI:** ALWAYS use Shopify CLI to scaffold apps and extensions. Never hand-roll files: `shopify app init --json`, `shopify app generate extension --json`, `shopify app dev --json`, `shopify app deploy --json`.
+- After creating an app or adding or changing an app extension in a local project, run `shopify app dev --json` to test the changes in a development store. Follow the command output to continue.
 - For CLI installation, setup, upgrade, or troubleshooting, use `use-shopify-cli`.

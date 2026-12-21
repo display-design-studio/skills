@@ -18,12 +18,12 @@ Do not include HTML comments (`<!-- ... -->`) in the code — the validator trea
 
 Shopify CLI generates templates that aligns with the latest available version and is not prone to errors. ALWAYS use the CLI Command to Scaffold a new Checkout UI extension
 
-After creating an app or adding or changing an app extension in a local project, run `shopify app dev` to test the changes in a development store. Follow the command output to continue.
+After creating an app or adding or changing an app extension in a local project, run `shopify app dev --json` to test the changes in a development store. Follow the command output to continue.
 
 CLI Command to Scaffold a new Checkout UI Extension:
 
 ```bash
-shopify app generate extension --template checkout_ui --name my-checkout-ui-extension
+shopify app generate extension --template checkout_ui --name my-checkout-ui-extension --json
 ```
 
 ## Extension Targets (use these in shopify.extension.toml)
@@ -119,7 +119,7 @@ The full list of official libraries and app templates lives at [shopify.dev/docs
 
 ## Components available for checkout UI extensions.
 
-These examples have all the props available for the component. Some example values for these props are provided.
+These examples show common props for each component, with example values. They do not list every prop: a prop missing from an example can still exist on the component.
 Refer to the developer documentation to find all valid values for a prop. Ensure the component is available for the target you are using.
 
 ```html

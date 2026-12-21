@@ -26,12 +26,12 @@ Do not include HTML comments (`<!-- ... -->`) in the code — the validator trea
 
 Shopify CLI generates templates that aligns with the latest available version and is not prone to errors. ALWAYS use the CLI Command to Scaffold a new Admin UI extension
 
-After creating an app or adding or changing an app extension in a local project, run `shopify app dev` to test the changes in a development store. Follow the command output to continue.
+After creating an app or adding or changing an app extension in a local project, run `shopify app dev --json` to test the changes in a development store. Follow the command output to continue.
 
 CLI Command to Scaffold a new Admin Action Extension
 
 ```bash
-shopify app generate extension --template admin_action --name my-admin-action
+shopify app generate extension --template admin_action --name my-admin-action --json
 ```
 
 Admin blocks are built with UI extensions and enable your app to embed contextual information and inputs directly on resource pages in the Shopify admin. When a merchant has added them to their pages, these UI extensions display as cards inline with the other resource information. Merchants need to manually add and pin the block to their page in the Shopify admin before they can use it.
@@ -40,20 +40,20 @@ With admin blocks, merchants can view and modify information from your app and o
 CLI Command to Scaffold a new Admin Block Extension:
 
 ```bash
-shopify app generate extension --template admin_block --name my-admin-block
+shopify app generate extension --template admin_block --name my-admin-block --json
 ```
 
 Admin link extensions let you direct merchants from pages in the Shopify admin to related, complex workflows in your app. For example, the Shopify Flow app has an admin link extension that directs merchants to a page of the app where they can run an automation for any order:
 
 ```bash
-shopify app generate extension --template admin_link --name admin-link-extension
+shopify app generate extension --template admin_link --name admin-link-extension --json
 ```
 
 Admin print actions are a special form of UI extension designed to let your app print documents from key pages in the Shopify admin. Unlike typical actions provided by UI extensions, admin print actions are found under the Print menu on orders and product pages. Additionally, they contain special APIs to let your app display a preview of a document and print it.
 CLI Command to Scaffold a new Admin Print Action Extension:
 
 ```bash
-shopify app generate extension --template admin_print --name my-admin-print-extension
+shopify app generate extension --template admin_print --name my-admin-print-extension --json
 ```
 
 App Home UI extensions render your app's landing page — the page merchants land on when they open your app — as a Shopify-hosted Preact module rather than an iframe you host yourself. The target is `admin.app.home.render` and it requires API version `2026-07` or later. `s-page`, `s-app-nav`, and `s-modal` are available only at this target; `s-admin-action`, `s-admin-block`, and `s-admin-print-action` are not.
@@ -61,7 +61,7 @@ App Home UI extensions render your app's landing page — the page merchants lan
 CLI Command to Scaffold a new App Home UI Extension (select **App home** when prompted):
 
 ```bash
-shopify app generate extension
+shopify app generate extension --json
 ```
 
 ## Target APIs
@@ -164,7 +164,7 @@ Use these Polaris web components only for Admin UI Extensions versions other tha
 
 Use these `s-*` examples only for versions other than `2025-07`. For `2025-07`, use the React examples above instead.
 
-These examples have all the props available for the component. Some example values for these props are provided.
+These examples show common props for each component, with example values. They do not list every prop: a prop missing from an example can still exist on the component.
 Refer to the developer documentation to find all valid values for a prop. Ensure the component is available for the target you are using.
 
 ```html
@@ -194,7 +194,8 @@ Refer to the developer documentation to find all valid values for a prop. Ensure
 <s-function-settings id="my-settings"><s-number-field label="Min order" name="minAmount" min={0}></s-number-field></s-function-settings>
 <s-grid gridTemplateColumns="1fr 2fr" gridTemplateRows="auto" alignItems="center" justifyItems="start" placeItems="center" alignContent="start" justifyContent="space-between" placeContent="center" gap="base" rowGap="large" columnGap="base" padding="base" background="subdued"><s-grid-item gridColumn="1 / 3" gridRow="1" padding="base">Col 1</s-grid-item><s-grid-item>Col 2</s-grid-item></s-grid>
 <s-heading accessibilityRole="presentation" accessibilityVisibility="visible" lineClamp="2">Page Title</s-heading>
-<s-icon type="cart" tone="success" color="base" size="base" interestFor="cart-tip"></s-icon>
+<s-icon type="cart" tone="success" color="base" size="base"></s-icon>
+<s-clickable accessibilityLabel="Shipping details" interestFor="ship-tip" inlineSize="20px"><s-icon type="info"></s-icon></s-clickable><s-tooltip id="ship-tip">Ships in 2 business days</s-tooltip>
 <s-image src="https://example.com/product.jpg" srcSet="img-1x.jpg 1x, img-2x.jpg 2x" sizes="(max-width: 600px) 100vw, 50vw" alt="Product" loading="lazy" accessibilityRole="presentation" inlineSize="100%" aspectRatio="16/9" objectFit="cover" border="base" borderColor="base" borderRadius="base" borderStyle="solid" borderWidth="base"></s-image>
 <s-link accessibilityLabel="Docs" command="--show" commandFor="help-modal" interestFor="link-tip" download="report.csv" href="https://shopify.dev" lang="en" target="_self" tone="auto">Shopify Docs</s-link>
 <s-menu id="actions-menu" accessibilityLabel="Product actions"><s-button variant="tertiary" icon="edit">Edit</s-button><s-button variant="tertiary" icon="delete" tone="critical">Delete</s-button></s-menu>
@@ -210,5 +211,4 @@ Refer to the developer documentation to find all valid values for a prop. Ensure
 <s-section accessibilityLabel="Details" heading="Product details" padding="base">Content</s-section>
 <s-select disabled name="status" value="active" details="Pick status" error="Required" label="Status" labelAccessibilityVisibility="exclusive" placeholder="Select status" required icon="product"><s-option-group disabled label="States"><s-option value="active" disabled selected defaultSelected>Active</s-option><s-option value="draft">Draft</s-option></s-option-group></s-select>
 <s-spinner accessibilityLabel="Loading products" size="base"></s-spinner>
-<s-stack direction="inline" justifyContent="space-between" alignItems="center" alignContent="start" gap="base" rowGap="large" columnGap="base" padding="base" background="subdued"><s-text>Item 1</s-text><s-text>Item 2</s-text></s-stack>
 ```
