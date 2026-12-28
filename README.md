@@ -76,7 +76,7 @@ Apache-2.0, © Julius Brussee. Canonical Caveman repo.
 
 ### Vendored from `emilkowalski/skills`
 
-MIT licensed, © Emil Kowalski. Web animation subset, compacted into `skills/animation` (`references/`): `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-vocabulary`, `apple-design`.
+MIT licensed, © Emil Kowalski. Web animation subset, compacted into `skills/animation` (`references/`): `emil-design-eng`, `improve-animations`, `choreograph`, `gestures`, `fix-layout-shift`, `animation-vocabulary`, `apple-design`.
 
 ### Vendored from `dietrichgebert/ponytail`
 
