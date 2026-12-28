@@ -38,14 +38,17 @@
     "vendor": "emil-skills",
     "skills": [
       "emil-design-eng",
-      "animate",
-      "review-animations",
       "improve-animations",
-      "find-animation-opportunities",
+      "choreograph",
+      "gestures",
+      "fix-layout-shift",
       "animation-vocabulary",
       "apple-design"
     ],
     "ignore": [
+      "ask-emil",
+      "learn-taste",
+      "ui-research",
       "animate-expo",
       "mobile-native",
       "break-ui",
